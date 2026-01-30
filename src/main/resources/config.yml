@@ -1,0 +1,15 @@
+# Gateway Configuration
+# Use MiniMessage format for messages: https://docs.papermc.io/adventure/minimessage/format/
+# Placeholder: {player} - Player's name
+
+join:
+  enabled: true
+  message: "<yellow>{player} has joined the server."
+
+leave:
+  enabled: true
+  message: "<gray>{player} has left the server."
+
+first-join:
+  enabled: true
+  message: "<gold>Welcome {player} to the server for the first time!"

@@ -1,0 +1,16 @@
+# Gateway Messages
+# Use MiniMessage format for messages: https://docs.papermc.io/adventure/minimessage/format/
+
+command:
+  gateway:
+    usage: "<yellow>Usage: <white>/gateway <reload|incognito>"
+    unknown: "<red>Unknown subcommand. Use <white>/gateway reload<red> or <white>/gateway incognito<red>."
+  reload:
+    success: "<green>Gateway configuration and messages reloaded."
+  incognito:
+    enabled: "<green>Incognito mode <white>enabled<green>. Your join/leave messages are now hidden."
+    disabled: "<green>Incognito mode <white>disabled<green>. Your join/leave messages are now visible."
+
+error:
+  no-permission: "<red>You don't have permission to do this."
+  player-only: "<red>This command can only be used by players."

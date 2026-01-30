@@ -1,0 +1,25 @@
+name: Gateway
+version: '1.0.0'
+main: cc.dayzero.gateway.Gateway
+api-version: '1.21'
+
+commands:
+  gateway:
+    description: Main Gateway command
+    usage: /gateway <reload|incognito>
+    permission: gateway.use
+  incognito:
+    description: Toggle incognito mode to hide your join/leave messages
+    usage: /incognito
+    permission: gateway.incognito
+
+permissions:
+  gateway.use:
+    description: Allows using the Gateway command
+    default: true
+  gateway.reload:
+    description: Allows reloading the Gateway configuration
+    default: op
+  gateway.incognito:
+    description: Allows toggling incognito mode
+    default: op
