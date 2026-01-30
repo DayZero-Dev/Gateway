@@ -4,21 +4,25 @@ A lightweight Minecraft plugin for customizing join, leave, and first-join messa
 
 ## Features
 
-- Customizable join/leave/first-join messages
+- Customizable join/leave/first-join messages via config
 - Toggle each message type on/off
 - Staff incognito mode (hide join/leave messages)
 - MiniMessage formatting support
-- Persistent incognito data
+- Persistent incognito data across restarts
+- Localized messages via messages.yml
+- {player} placeholder support
 
 ## Commands
 
 | Command | Description | Permission |
 |---------|-------------|------------|
-| `/gatewayreload` | Reload configuration | `gateway.reload` |
-| `/incognito` | Toggle incognito mode | `gateway.incognito` |
+| `/gateway reload` | Reload configuration and messages | `gateway.reload` |
+| `/gateway incognito` | Toggle incognito mode | `gateway.incognito` |
+| `/incognito` | Toggle incognito mode (alias) | `gateway.incognito` |
 
 ## Configuration
 
+**config.yml:**
 ```yaml
 join:
   enabled: true
@@ -33,9 +37,32 @@ first-join:
   message: "<gold>Welcome {player} to the server for the first time!"
 ```
 
+**messages.yml:**
+```yaml
+command:
+  gateway:
+    usage: "<yellow>Usage: <white>/gateway <reload|incognito>"
+    unknown: "<red>Unknown subcommand. Use <white>/gateway reload<red> or <white>/gateway incognito<red>."
+  reload:
+    success: "<green>Gateway configuration and messages reloaded."
+  incognito:
+    enabled: "<green>Incognito mode <white>enabled<green>. Your join/leave messages are now hidden."
+    disabled: "<green>Incognito mode <white>disabled<green>. Your join/leave messages are now visible."
+
+error:
+  no-permission: "<red>You don't have permission to do this."
+  player-only: "<red>This command can only be used by players."
+```
+
 ## Placeholders
 
 - `{player}` - Player's name
+
+## Permissions
+
+- `gateway.use` - Access to gateway commands (default: true)
+- `gateway.reload` - Reload config and messages (default: op)
+- `gateway.incognito` - Toggle incognito mode (default: op)
 
 ## Requirements
 
